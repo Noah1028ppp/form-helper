@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">``語言辨識``
+<head>
+<meta charset="UTF-8">``幕後說明標籤``
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>表單助手</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">📋</div>
+      <div class="logo-text">表單助手</div>
+    </div>
+    <div class="save-badge" id="saveBadge">已儲存</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- 一般資料 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot dot-green"></div>
+      <div class="section-title">基本資料</div>
+      <div class="section-tag tag-safe">一般</div>
+    </div>
+    <div class="field">
+      <div class="field-info">
+        <div class="field-label">姓名</div>
+        <input class="field-input" id="f_name" type="text" placeholder="王小明" autocomplete="off">
+      </div>
+      <button class="copy-btn" onclick="copyField('f_name', this)">⎘</button>
+    </div>
+    <div class="field">
+      <div class="field-info">
+        <div class="field-label">英文姓名</div>
+        <input class="field-input" id="f_name_en" type="text" placeholder="Wang Xiao Ming" autocomplete="off">
+      </div>
+      <button class="copy-btn" onclick="copyField('f_name_en', this)">⎘</button>
+    </div>
+    <div class="field">
+      <div class="field-info">
+        <div class="field-label">學校</div>
+        <input class="field-input" id="f_school" type="text" placeholder="國立XX大學" autocomplete="off">
+      </div>
+      <button class="copy-btn" onclick="copyField('f_school', this)">⎘</button>
+    </div>
+    <div class="field">
+      <div class="field-info">
+        <div class="field-label">科系</div>
+        <input class="field-input" id="f_dept" type="text" placeholder="資訊工程學系" autocomplete="off">
+      </div>
+      <button class="copy-btn" onclick="copyField('f_dept', this)">⎘</button>
+    </div>
+    <div class="field">
+      <div class="field-info">
+        <div class="field-label">年級</div>
+        <input class="field-input" id="f_grade" type="text" placeholder="大三" autocomplete="off">
+      </div>
+      <button class="copy-btn" onclick="copyField('f_grade', this)">⎘</button>
+    </div>
+    <div class="field">
+      <div class="field-info">
+        <div class="field-label">學號</div>
+        <input class="field-input" id="f_student_id" type="text" placeholder="B11234567" autocomplete="off">
+      </div>
+      <button class="copy-btn" onclick="copyField('f_student_id', this)">⎘</button>
+    </div>
+  </div>
+
+  <!-- 聯絡資料 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot dot-blue"></div>
+      <div class="section-title">聯絡資訊</div>
+      <div class="section-tag tag-warn">確認後填入</div>
+    </div>
+    <div class="field">
+      <div class="field-info">
+        <div class="field-label">電子郵件</div>
+        <input class="field-input" id="f_email" type="text" placeholder="example@gmail.com" autocomplete="off">
+      </div>
+      <button class="copy-btn" onclick="copyField('f_email', this)">⎘</button>
+    </div>
+    <div class="field">
+      <div class="field-info">
+        <div class="field-label">電話</div>
+        <input class="field-input" id="f_phone" type="text" placeholder="0912-345-678" autocomplete="off">
+      </div>
+      <button class="copy-btn" onclick="copyField('f_phone', this)">⎘</button>
+    </div>
+    <div class="field">
+      <div class="field-info">
+        <div class="field-label">居住縣市</div>
+        <input class="field-input" id="f_city" type="text" placeholder="台北市" autocomplete="off">
+      </div>
+      <button class="copy-btn" onclick="copyField('f_city', this)">⎘</button>
+    </div>
+  </div>
+
+  <!-- 敏感資料 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot dot-red"></div>
+      <div class="section-title">敏感資料</div>
+      <div class="section-tag tag-danger">手動確認</div>
+    </div>
+    <div class="field field-masked" id="wrap_id">
+      <div class="field-info">
+        <div class="field-label">身分證字號</div>
+        <input class="field-input" id="f_id" type="password" placeholder="A123456789" autocomplete="off">
+      </div>
+      <button class="toggle-btn" onclick="toggleMask('wrap_id', this)">👁</button>
+      <button class="copy-btn" onclick="copyField('f_id', this)">⎘</button>
+    </div>
+    <div class="field field-masked" id="wrap_bank">
+      <div class="field-info">
+        <div class="field-label">銀行帳號</div>
+        <input class="field-input" id="f_bank" type="password" placeholder="012-345678-9" autocomplete="off">
+      </div>
+      <button class="toggle-btn" onclick="toggleMask('wrap_bank', this)">👁</button>
+      <button class="copy-btn" onclick="copyField('f_bank', this)">⎘</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- 儲存按鈕 -->
+<div class="action-bar">
+  <button class="btn btn-secondary" onclick="clearAll()">清除</button>
+  <button class="btn btn-primary" onclick="saveAll()">💾 儲存資料</button>
+</div>
+
+<!-- QR Code / 網址輸入 -->
+<div class="qr-section">
+  <div class="qr-card">
+    <div class="qr-title">貼上表單網址（下一步：AI 自動填入）</div>
+    <div class="url-row">
+      <input class="url-input" id="formUrl" type="text" placeholder="https://docs.google.com/forms/...">
+      <button class="analyze-btn" onclick="analyzeForm()">分析 →</button>
+    </div>
+    <div class="ai-note">
+      🔒 AI 只會看到表單的欄位名稱，<strong>不會接觸你的個人資料</strong>。<br>
+      QR Code 掃描功能將在下一個版本加入 📱
+    </div>
+  </div>
+</div>
+
+<!-- 隱私說明 -->
+<div class="privacy-note">
+  <div class="privacy-inner">
+    <div class="privacy-icon">🔐</div>
+    <div>所有資料僅儲存在你的裝置上，不會上傳到任何伺服器。關閉分頁後資料依然保留。</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FIELDS = ['name','name_en','school','dept','grade','student_id','email','phone','city','id','bank'];
+
+// 載入儲存的資料
+window.addEventListener('DOMContentLoaded', () => {
+  FIELDS.forEach(key => {
+    const val = localStorage.getItem('ff_' + key);
+    if (val) document.getElementById('f_' + key).value = val;
+  });
+});
+
+// 每次輸入自動儲存
+FIELDS.forEach(key => {
+  const el = document.getElementById('f_' + key);
+  if (el) el.addEventListener('input', autoSave);
+});
+
+function autoSave() {
+  FIELDS.forEach(key => {
+    const el = document.getElementById('f_' + key);
+    if (el) localStorage.setItem('ff_' + key, el.value);
+  });
+  const badge = document.getElementById('saveBadge');
+  badge.classList.add('show');
+  clearTimeout(badge._t);
+  badge._t = setTimeout(() => badge.classList.remove('show'), 2000);
+}
+
+// 手動儲存
+function saveAll() {
+  autoSave();
+  showToast('✅ 資料已儲存！');
+}
+
+// 清除
+function clearAll() {
+  if (!confirm('確定要清除所有資料嗎？')) return;
+  FIELDS.forEach(key => {
+    localStorage.removeItem('ff_' + key);
+    document.getElementById('f_' + key).value = '';
+  });
+  showToast('🗑 已清除');
+}
+
+// 複製欄位
+function copyField(id, btn) {
+  const val = document.getElementById(id).value;
+  if (!val) { showToast('⚠️ 欄位是空的'); return; }
+  navigator.clipboard.writeText(val).then(() => {
+    btn.classList.add('copied');
+    btn.textContent = '✓';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.textContent = '⎘';
+    }, 1500);
+    showToast('已複製！');
+  });
+}
+
+// 顯示/隱藏敏感欄位
+function toggleMask(wrapId, btn) {
+  const wrap = document.getElementById(wrapId);
+  const input = wrap.querySelector('.field-input');
+  wrap.classList.toggle('revealed');
+  const revealed = wrap.classList.contains('revealed');
+  input.type = revealed ? 'text' : 'password';
+  btn.textContent = revealed ? '🙈' : '👁';
+}
+
+// 分析表單（下一版本功能預告）
+function analyzeForm() {
+  const url = document.getElementById('formUrl').value.trim();
+  if (!url) { showToast('請先貼上表單網址'); return; }
+  showToast('🤖 AI 分析功能即將推出！');
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2000);
+}
+</script>
+</body>
+</html>
